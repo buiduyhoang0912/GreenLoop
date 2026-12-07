@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.vite/
+*.local
+
+# Environment & Secrets
+.env
+backend/.env
+ai_service/.env
+frontend/.env
+
+# Local databases & uploads
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# AI model weights & large datasets
+ai_service/models/*.pt
+ai_service/models/*.onnx
+ai_service/datasets/images/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

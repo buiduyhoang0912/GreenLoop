@@ -1,0 +1,320 @@
+{
+  "PET": {
+    "legal_group": "Nhóm 1: Chất thải có khả năng tái sử dụng, tái chế",
+    "sub_group_code": "R02",
+    "sub_group_name": "Nhựa tái chế (Mã 1 - PET)",
+    "material_name": "Nhựa PET (Số 1)",
+    "recyclable_status": "RECYCLABLE",
+    "biodegradability": "Khó phân hủy sinh học",
+    "safety_level": "SAFE",
+    "sorting_steps": [
+      "Đổ hết nước hoặc chất lỏng còn dư",
+      "Tráng sơ bằng nước sạch nếu đựng nước ngọt/sữa",
+      "Bóp dẹp chai để tiết kiệm diện tích và vặn nắp lại"
+    ],
+    "safety_warnings": [
+      "Nếu chai từng đựng hóa chất độc hại, dầu nhớt hoặc thuốc trừ sâu thì KHÔNG bỏ vào nhóm tái chế thông thường."
+    ],
+    "cleaning_instructions": "Tráng sạch bên trong và để ráo nước.",
+    "packaging_instructions": "Bóp dẹp chai, giữ khô ráo trong túi đồ tái chế.",
+    "disposal_method": "Chuyển tới điểm thu gom nhựa PET hoặc cơ sở thu mua phế liệu."
+  },
+  "HDPE": {
+    "legal_group": "Nhóm 1: Chất thải có khả năng tái sử dụng, tái chế",
+    "sub_group_code": "R02",
+    "sub_group_name": "Nhựa tái chế (Mã 2 - HDPE)",
+    "material_name": "Nhựa HDPE (Số 2)",
+    "recyclable_status": "RECYCLABLE",
+    "biodegradability": "Khó phân hủy sinh học",
+    "safety_level": "SAFE",
+    "sorting_steps": [
+      "Đổ hết dung dịch sữa tắm, dầu gội hoặc nước giặt còn sót",
+      "Rửa sạch phần bọt/cặn bên trong",
+      "Để khô ráo hoàn toàn trước khi gom"
+    ],
+    "safety_warnings": [
+      "Không tái chế can nhựa từng chứa hóa chất công nghiệp hoặc thuốc bảo vệ thực vật."
+    ],
+    "cleaning_instructions": "Súc rửa sạch phần dung dịch dư bằng nước.",
+    "packaging_instructions": "Đóng nắp lại và để chung nhóm nhựa sạch.",
+    "disposal_method": "Giao tại điểm thu gom nhựa HDPE."
+  },
+  "PP": {
+    "legal_group": "Nhóm 1: Chất thải có khả năng tái sử dụng, tái chế",
+    "sub_group_code": "R02",
+    "sub_group_name": "Nhựa tái chế (Mã 5 - PP)",
+    "material_name": "Nhựa PP (Số 5)",
+    "recyclable_status": "RECYCLABLE",
+    "biodegradability": "Khó phân hủy sinh học",
+    "safety_level": "SAFE",
+    "sorting_steps": [
+      "Loại bỏ thức ăn thừa và dầu mỡ bám trên hộp",
+      "Rửa sạch hộp sữa chua, hộp thực phẩm bằng nước",
+      "Để ráo và xếp chồng gọn gàng"
+    ],
+    "safety_warnings": [],
+    "cleaning_instructions": "Rửa sạch dầu mỡ trước khi lưu giữ tránh mùi và côn trùng.",
+    "packaging_instructions": "Xếp chồng hộp khô ráo vào túi riêng.",
+    "disposal_method": "Gửi tại trạm thu gom nhựa PP."
+  },
+  "LDPE": {
+    "legal_group": "Nhóm 1: Chất thải có khả năng tái sử dụng, tái chế",
+    "sub_group_code": "R02",
+    "sub_group_name": "Nhựa dẻo / Túi nilon sạch (Mã 4 - LDPE)",
+    "material_name": "Túi nilon / Màng bọc LDPE (Số 4)",
+    "recyclable_status": "CHECK_LOCAL",
+    "biodegradability": "Khó phân hủy sinh học",
+    "safety_level": "SAFE",
+    "sorting_steps": [
+      "Kiểm tra xem túi nilon có sạch và khô hay không",
+      "Loại bỏ nhãn giấy, băng keo hoặc vụn thức ăn",
+      "Nếu túi dính nhiều dầu mỡ/bẩn -> chuyển sang Nhóm 3 (Rác khác còn lại)"
+    ],
+    "safety_warnings": [
+      "Không tự ý đốt túi nilon; túi nilon bẩn không được bỏ vào nhóm tái chế sạch."
+    ],
+    "cleaning_instructions": "Chỉ tái chế khi túi sạch, khô ráo.",
+    "packaging_instructions": "Gấp gọn hoặc nhét nhiều túi sạch vào 1 túi lớn.",
+    "disposal_method": "Giao cho cơ sở thu nhận màng nhựa/túi nilon sạch."
+  },
+  "PS_FOAM": {
+    "legal_group": "Nhóm 3: Chất thải rắn sinh hoạt khác",
+    "sub_group_code": "O02",
+    "sub_group_name": "Nhựa khó tái chế (Mã 6 - PS / Hộp xốp)",
+    "material_name": "Hộp xốp / Nhựa PS (Số 6)",
+    "recyclable_status": "NON_RECYCLABLE",
+    "biodegradability": "Khó phân hủy sinh học",
+    "safety_level": "CAUTION",
+    "sorting_steps": [
+      "Gạt bỏ hoàn toàn thức ăn thừa trước khi đóng gói",
+      "Hộp xốp có giá trị thu hồi thấp và ít cơ sở tiếp nhận",
+      "Đưa vào nhóm Chất thải rắn sinh hoạt khác còn lại"
+    ],
+    "safety_warnings": [
+      "Tuyệt đối không đốt hộp xốp vì sinh khí độc hại."
+    ],
+    "cleaning_instructions": "Đổ bỏ thức ăn thừa để tránh gây mùi.",
+    "packaging_instructions": "Bọc gọn trong túi rác sinh hoạt khác.",
+    "disposal_method": "Chuyển theo luồng rác sinh hoạt khác còn lại hoặc cơ sở xử lý chuyên biệt nếu có."
+  },
+  "PAPER_CARTON": {
+    "legal_group": "Nhóm 1: Chất thải có khả năng tái sử dụng, tái chế",
+    "sub_group_code": "R01",
+    "sub_group_name": "Giấy & Bìa Carton",
+    "material_name": "Giấy và Carton",
+    "recyclable_status": "RECYCLABLE",
+    "biodegradability": "Phân hủy chậm",
+    "safety_level": "SAFE",
+    "sorting_steps": [
+      "Tháo băng keo nhựa, ghim kim loại và lớp lót nilon nếu có",
+      "Gấp phẳng thùng carton để tiết kiệm không gian",
+      "Tách riêng phần giấy thấm nhiều dầu mỡ (như đáy hộp pizza bẩn) sang Nhóm 3"
+    ],
+    "safety_warnings": [
+      "Giấy ăn/giấy vệ sinh đã dùng, giấy dính dầu mỡ hoặc giấy thấm hóa chất KHÔNG thuộc nhóm tái chế."
+    ],
+    "cleaning_instructions": "Không rửa bằng nước; giữ khô ráo và sạch bụi.",
+    "packaging_instructions": "Buộc thành bó phẳng, bảo quản nơi khô thoáng.",
+    "disposal_method": "Gửi tại điểm thu gom giấy & carton hoặc điểm thu mua phế liệu."
+  },
+  "METAL": {
+    "legal_group": "Nhóm 1: Chất thải có khả năng tái sử dụng, tái chế",
+    "sub_group_code": "R03",
+    "sub_group_name": "Kim loại (Nhôm, Sắt, Thép, Đồng, Inox)",
+    "material_name": "Kim loại",
+    "recyclable_status": "RECYCLABLE",
+    "biodegradability": "Khó phân hủy sinh học",
+    "safety_level": "CAUTION",
+    "sorting_steps": [
+      "Tách bỏ các bộ phận không phải kim loại hoặc có pin/mạch điện (nếu có) trước khi gom",
+      "Nếu là lon nước hoặc hộp thực phẩm: đổ hết chất lỏng, tráng sơ và để ráo",
+      "Nếu là đồ kim loại khô (chìa khóa cơ, đinh ốc, dụng cụ): chỉ cần lau khô, giữ sạch"
+    ],
+    "safety_warnings": [
+      "Cẩn thận cạnh kim loại hoặc đầu nhọn sắc (nắp hộp thiếc, đinh ốc) có thể gây đứt tay.",
+      "Không tự ý đập, đốt hay chọc thủng bình xịt aerosol còn áp suất; không rửa nước nếu có gắn mạch điện/pin."
+    ],
+    "cleaning_instructions": "Giữ khô ráo; chỉ tráng nước với lon/hộp đựng thực phẩm.",
+    "packaging_instructions": "Bọc đầu sắc nhọn (nếu có) và để riêng theo nhóm kim loại.",
+    "disposal_method": "Giao tại điểm thu gom kim loại / phế liệu."
+  },
+  "GLASS": {
+    "legal_group": "Nhóm 1: Chất thải có khả năng tái sử dụng, tái chế",
+    "sub_group_code": "R04",
+    "sub_group_name": "Thủy tinh tái chế",
+    "material_name": "Thủy tinh",
+    "recyclable_status": "RECYCLABLE",
+    "biodegradability": "Khó phân hủy sinh học",
+    "safety_level": "CAUTION",
+    "sorting_steps": [
+      "Đổ hết chất lỏng và rửa sạch chai lọ nếu còn nguyên vẹn",
+      "Tháo nắp kim loại/nhựa để phân loại riêng",
+      "Không trộn gốm sứ, gương hoặc bóng đèn huỳnh quang vào thủy tinh tái chế"
+    ],
+    "safety_warnings": [
+      "Nếu thủy tinh bị vỡ, phải bọc nhiều lớp giấy báo/carton dày và ghi nhãn cảnh báo sắc nhọn."
+    ],
+    "cleaning_instructions": "Súc sạch và để ráo nước.",
+    "packaging_instructions": "Đặt trong thùng carton chắc chắn tránh va đập vỡ.",
+    "disposal_method": "Mang tới điểm thu gom có nhận thủy tinh."
+  },
+  "TEXTILE": {
+    "legal_group": "Nhóm 1: Chất thải có khả năng tái sử dụng, tái chế",
+    "sub_group_code": "R05",
+    "sub_group_name": "Vải, quần áo, giày dép & đồ da",
+    "material_name": "Vải / Quần áo",
+    "recyclable_status": "RECYCLABLE",
+    "biodegradability": "Phân hủy chậm (vải tự nhiên) / Khó phân hủy (polyester)",
+    "safety_level": "SAFE",
+    "sorting_steps": [
+      "Phân biệt đồ còn tốt (ưu tiên giặt sạch, quyên góp hoặc bán/tặng lại)",
+      "Quần áo rách, bạc màu giữ khô ráo để đưa vào luồng tái chế sợi",
+      "Vải dính dầu mỡ công nghiệp hoặc hóa chất không đưa vào tái chế thông thường"
+    ],
+    "safety_warnings": [],
+    "cleaning_instructions": "Giặt sạch và phơi khô nếu dùng để quyên góp/tái sử dụng.",
+    "packaging_instructions": "Đóng gói gọn trong túi sạch, tránh ẩm mốc.",
+    "disposal_method": "Đăng lên Chợ Đồ Cũ GreenLoop, quyên góp hoặc gửi điểm thu hồi vải."
+  },
+  "E_WASTE": {
+    "legal_group": "Nhóm 1 (Thu hồi riêng): Thiết bị điện & điện tử (E-waste)",
+    "sub_group_code": "R08",
+    "sub_group_name": "Thiết bị điện tử thải bỏ (E-waste)",
+    "material_name": "Thiết bị điện / điện tử",
+    "recyclable_status": "CHECK_LOCAL",
+    "biodegradability": "Không phân hủy sinh học thông thường",
+    "safety_level": "HAZARDOUS",
+    "sorting_steps": [
+      "Nếu thiết bị còn hoạt động tốt: ưu tiên sửa chữa, bán lại hoặc trao đổi",
+      "Xóa sạch dữ liệu cá nhân (với điện thoại, laptop, USB, ổ cứng) trước khi chuyển giao",
+      "Không tự ý tháo dỡ bo mạch hay chọc thủng pin tích hợp bên trong"
+    ],
+    "safety_warnings": [
+      "CẢNH BÁO E-WASTE: Thiết bị điện tử thường chứa pin Lithium-ion, tụ điện và kim loại nặng. Không bỏ vào thùng rác sinh hoạt thường và không đốt phá."
+    ],
+    "cleaning_instructions": "Lau bụi khô bên ngoài; tuyệt đối không rửa bằng nước.",
+    "packaging_instructions": "Bọc chống va đập, cách ly riêng nếu pin có dấu hiệu phồng.",
+    "disposal_method": "Chuyển giao cho điểm thu hồi rác thải điện tử / điểm thu gom pin chuyên dụng."
+  },
+  "ORGANIC": {
+    "legal_group": "Nhóm 2: Chất thải thực phẩm (Hữu cơ dễ phân hủy)",
+    "sub_group_code": "F01 / F02",
+    "sub_group_name": "Chất thải thực phẩm (Thức ăn thừa & Rau củ quả)",
+    "material_name": "Chất thải thực phẩm / Hữu cơ",
+    "recyclable_status": "CHECK_LOCAL",
+    "biodegradability": "Dễ phân hủy sinh học",
+    "safety_level": "SAFE",
+    "sorting_steps": [
+      "Tách bỏ hoàn toàn túi nilon, hộp xốp, dây buộc và tăm tre khỏi thức ăn",
+      "Chắt bớt nước thừa để tránh rò rỉ và phát sinh mùi hôi",
+      "Lưu ý theo CV 9368/BTNMT: vỏ trứng, bã cà phê/trà, xương lớn, vỏ hải sản xếp vào Nhóm 3 (Chất thải khác còn lại) nếu địa phương áp dụng chuẩn kỹ thuật"
+    ],
+    "safety_warnings": [
+      "Thức ăn thừa nhiều thịt cá, dầu mỡ không nên tùy tiện tự ủ phân kín tại nhà để tránh mùi và côn trùng."
+    ],
+    "cleaning_instructions": "Đậy kín trong thùng rác thực phẩm; không đổ dầu ăn thải trực tiếp xuống cống.",
+    "packaging_instructions": "Dùng thùng có nắp đậy kín hoặc túi phân hủy sinh học đạt chuẩn.",
+    "disposal_method": "Ủ phân compost (với rau củ) hoặc chuyển theo luồng thu gom chất thải thực phẩm hàng ngày."
+  },
+  "HAZARDOUS_BATTERY": {
+    "legal_group": "Nhóm 3 (Thu gom riêng): Chất thải nguy hại",
+    "sub_group_code": "H01",
+    "sub_group_name": "Pin & Ắc quy thải bỏ",
+    "material_name": "Pin và Ắc quy",
+    "recyclable_status": "HAZARDOUS",
+    "biodegradability": "Không phân hủy sinh học thông thường",
+    "safety_level": "HAZARDOUS",
+    "sorting_steps": [
+      "Tuyệt đối KHÔNG vứt vào thùng rác sinh hoạt thông thường hay nhóm tái chế",
+      "Dán băng keo cách điện lên hai đầu cực pin",
+      "Giữ nguyên hình dạng pin, bảo quản nơi khô ráo, tránh nguồn nhiệt"
+    ],
+    "safety_warnings": [
+      "CẢNH BÁO NGUY HẠI: Pin chứa kim loại nặng (chì, thủy ngân, cadimi) và chất điện phân dễ gây cháy nổ hoặc ô nhiễm nghiêm trọng.",
+      "Nếu pin bị phồng hoặc rò rỉ, không chạm tay trực tiếp và cách ly vào hộp nhựa kín."
+    ],
+    "cleaning_instructions": "Không rửa nước; đeo găng tay khi xử lý pin rò rỉ.",
+    "packaging_instructions": "Đựng trong hộp nhựa cứng hoặc hũ kín có dán nhãn 'PIN / RÁC NGUY HẠI'.",
+    "disposal_method": "Bắt buộc giao tại điểm thu hồi pin / điểm thu gom chất thải nguy hại."
+  },
+  "HAZARDOUS_BULB_CHEM": {
+    "legal_group": "Nhóm 3 (Thu gom riêng): Chất thải nguy hại",
+    "sub_group_code": "H02 / H03",
+    "sub_group_name": "Bóng đèn thủy ngân & Hóa chất / Bao bì hóa chất",
+    "material_name": "Bóng đèn huỳnh quang / Hóa chất nguy hại",
+    "recyclable_status": "HAZARDOUS",
+    "biodegradability": "Không phân hủy sinh học thông thường",
+    "safety_level": "HAZARDOUS",
+    "sorting_steps": [
+      "Giữ nguyên bóng đèn/chai hóa chất và nhãn cảnh báo, không đập vỡ",
+      "Không trộn các loại hóa chất với nhau và không đổ xuống cống",
+      "Không tự ý rửa bao bì hóa chất nguy hại để đưa vào nhựa tái chế"
+    ],
+    "safety_warnings": [
+      "CẢNH BÁO ĐỘC HẠI: Chứa thủy ngân, dung môi hoặc hóa chất độc. Nếu bóng đèn/nhiệt kế vỡ, hãy thông gió phòng và tránh hít/tiếp xúc trực tiếp."
+    ],
+    "cleaning_instructions": "Không mở nắp, không súc rửa bao bì hóa chất nguy hại.",
+    "packaging_instructions": "Bọc chống va đập (với bóng đèn) hoặc đậy kín đặt thẳng đứng (với chai hóa chất).",
+    "disposal_method": "Giao cho đơn vị thu gom chất thải nguy hại chuyên biệt."
+  },
+  "BULKY": {
+    "legal_group": "Nhóm 3 (Phân nhóm riêng): Chất thải cồng kềnh",
+    "sub_group_code": "C01 / C02",
+    "sub_group_name": "Chất thải cồng kềnh (Nội thất, Thiết bị lớn)",
+    "material_name": "Đồ cồng kềnh / Nội thất / Thiết bị lớn",
+    "recyclable_status": "CHECK_LOCAL",
+    "biodegradability": "Phân hủy chậm hoặc Khó phân hủy",
+    "safety_level": "CAUTION",
+    "sorting_steps": [
+      "Nếu vật dụng còn tốt: ưu tiên sửa chữa, tặng hoặc bán lại trên Chợ Đồ Cũ",
+      "Với đồ gỗ/kim loại có thể tháo rời an toàn, phân loại theo vật liệu nếu cơ sở tiếp nhận hỗ trợ",
+      "Không vứt sofa, nệm, tủ lạnh, máy giặt tại điểm tập kết rác sinh hoạt thường"
+    ],
+    "safety_warnings": [
+      "Thiết bị điện lạnh cũ (tủ lạnh, điều hòa) có chứa môi chất lạnh cần thu hồi đúng kỹ thuật."
+    ],
+    "cleaning_instructions": "Làm sạch bụi bẩn nếu chuyển nhượng tái sử dụng.",
+    "packaging_instructions": "Đặt gọn tại khu vực chờ thu gom theo lịch hẹn.",
+    "disposal_method": "Đăng ký dịch vụ thu gom cồng kềnh hoặc thu hồi đồ điện tử lớn."
+  },
+  "NON_RECYCLABLE": {
+    "legal_group": "Nhóm 3: Chất thải rắn sinh hoạt khác (Khác còn lại)",
+    "sub_group_code": "O01 / O03 / O04",
+    "sub_group_name": "Rác vệ sinh, Gốm sứ vỡ & Rác sinh hoạt còn lại",
+    "material_name": "Chất thải khác còn lại (Khó / Không tái chế)",
+    "recyclable_status": "NON_RECYCLABLE",
+    "biodegradability": "Khó phân hủy hoặc Phân hủy chậm",
+    "safety_level": "CAUTION",
+    "sorting_steps": [
+      "Xác nhận vật phẩm thuộc nhóm không tái chế (VD: khẩu trang sinh hoạt đã dùng, tã bỉm, giấy ăn bẩn, gốm sứ vỡ, vỏ trứng/bã cà phê theo CV 9368)",
+      "Đóng kín miệng túi (đặc biệt với khẩu trang, rác vệ sinh) tránh rơi vãi",
+      "Với bát đĩa gốm sứ vỡ: bọc nhiều lớp giấy/carton để tránh làm thương người thu gom"
+    ],
+    "safety_warnings": [
+      "Không trộn gốm sứ vỡ vào thủy tinh tái chế. Nếu là kim tiêm hoặc bông băng nhiễm khuẩn y tế, phải đựng trong hộp chống đâm xuyên và xử lý theo rác y tế."
+    ],
+    "cleaning_instructions": "Đựng kín hợp vệ sinh, không bỏ chung vào túi đồ tái chế sạch.",
+    "packaging_instructions": "Buộc chặt túi rác sinh hoạt khác.",
+    "disposal_method": "Chuyển theo luồng thu gom chất thải rắn sinh hoạt khác tại địa phương."
+  },
+  "MIXED_UNKNOWN": {
+    "legal_group": "Chưa xác định rõ — Cần kiểm tra lại",
+    "sub_group_code": "CHECK",
+    "sub_group_name": "Vật liệu hỗn hợp / Ảnh chưa đủ thông tin",
+    "material_name": "Rác hỗn hợp / Chưa xác định",
+    "recyclable_status": "CHECK_LOCAL",
+    "biodegradability": "Chưa xác định",
+    "safety_level": "CAUTION",
+    "sorting_steps": [
+      "Kiểm tra ký hiệu tái chế (mã nhựa 1–7) hoặc nhãn sản phẩm",
+      "Kiểm tra xem có chứa pin, hóa chất hay dính dầu mỡ/chất lỏng hay không",
+      "Chụp lại rõ nét hơn hoặc chọn thủ công đúng loại vật liệu"
+    ],
+    "safety_warnings": [
+      "Không tự ý bỏ rác chưa xác định vào nhóm tái chế sạch nếu nghi ngờ chứa hóa chất hoặc pin."
+    ],
+    "cleaning_instructions": "Giữ tách biệt cho tới khi xác định đúng loại.",
+    "packaging_instructions": "Không trộn lẫn vào lô giấy/nhựa sạch.",
+    "disposal_method": "Xác nhận lại vật liệu trước khi đặt lịch thu gom."
+  }
+}
