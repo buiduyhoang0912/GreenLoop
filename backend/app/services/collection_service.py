@@ -2,12 +2,13 @@ from datetime import datetime, timezone
 import json
 from typing import Any, Optional
 import unicodedata
+from urllib.parse import urljoin
 import httpx
 from fastapi import status
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from app.core.config import get_settings
+from app.core.config import get_ai_service_url, get_settings
 from app.core.exceptions import AppException
 from app.models.auth import User
 from app.models.chat import Notification
@@ -235,9 +236,10 @@ async def geocode_address(address: str) -> dict[str, Any]:
 
     # 4. AI Service smart Vietnamese street/ward resolver (handles alleys like "số 10 ngõ 275 đường trung văn")
     try:
+        ai_base_url = get_ai_service_url().rstrip("/") + "/"
         async with httpx.AsyncClient(timeout=10.0) as client:
             resp = await client.post(
-                f"{settings.AI_SERVICE_URL}/v1/resolve-address",
+                urljoin(ai_base_url, "v1/resolve-address"),
                 json={"address": cleaned},
             )
             if resp.status_code == 200:

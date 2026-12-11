@@ -1,5 +1,6 @@
 from functools import lru_cache
-from typing import List
+import os
+from typing import Any, List
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -41,11 +42,34 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    def model_post_init(self, __context: Any) -> None:
+        # On Vercel serverless functions, /var/task is read-only; fall back to /tmp for defaults.
+        if os.environ.get("VERCEL"):
+            if "DATABASE_URL" not in os.environ and self.DATABASE_URL == "sqlite:///./greenloop_local.db":
+                self.DATABASE_URL = "sqlite:////tmp/greenloop_local.db"
+            if "UPLOAD_DIR" not in os.environ and self.UPLOAD_DIR == "uploads":
+                self.UPLOAD_DIR = "/tmp/uploads"
+
     @property
     def cors_origins_list(self) -> List[str]:
-        return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        origins = [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        for env_key in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+            host = os.environ.get(env_key, "").strip()
+            if host:
+                origin = host if host.startswith("http") else f"https://{host}"
+                if origin not in origins:
+                    origins.append(origin)
+        return origins
 
 
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
+
+def get_ai_service_url() -> str:
+    """Resolve Vercel runtime binding AI_SERVICE_URL dynamically inside functions."""
+    runtime_url = os.environ.get("AI_SERVICE_URL", "").strip()
+    if runtime_url:
+        return runtime_url
+    return get_settings().AI_SERVICE_URL

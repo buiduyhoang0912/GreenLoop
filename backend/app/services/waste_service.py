@@ -2,13 +2,14 @@ from io import BytesIO
 import json
 import time
 from typing import Any, Optional
+from urllib.parse import urljoin
 import httpx
 from fastapi import UploadFile, status
 from PIL import Image, ImageStat
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from app.core.config import get_settings
+from app.core.config import get_ai_service_url, get_settings
 from app.core.exceptions import AppException
 from app.core.logging import logger
 from app.models.admin import Report
@@ -136,11 +137,12 @@ async def _call_ai_service(
     rules_by_code: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
     settings = get_settings()
+    ai_base_url = get_ai_service_url().rstrip("/") + "/"
     try:
         async with httpx.AsyncClient(timeout=settings.AI_SERVICE_TIMEOUT_SECONDS) as client:
             files = {"image": (filename, image_bytes, "application/octet-stream")}
             data = {"rules_json": json.dumps(rules_by_code, ensure_ascii=False)}
-            resp = await client.post(f"{settings.AI_SERVICE_URL}/v1/analyze", files=files, data=data)
+            resp = await client.post(urljoin(ai_base_url, "v1/analyze"), files=files, data=data)
             if resp.status_code == 200:
                 return resp.json()
             logger.warning("AI Service returned HTTP %s, using verified fallback", resp.status_code)
