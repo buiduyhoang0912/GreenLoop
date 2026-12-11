@@ -1,6 +1,7 @@
 import base64
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 from typing import Any
 import httpx
@@ -142,7 +143,8 @@ class VisionDetector:
         return normalized
 
     async def _predict_gemini_vision(self, image_bytes: bytes) -> tuple[str, list[dict[str, Any]]] | None:
-        if not self.settings.GEMINI_API_KEY:
+        api_key = os.environ.get("GEMINI_API_KEY", "").strip() or self.settings.GEMINI_API_KEY
+        if not api_key:
             return None
         b64 = self._encode_jpeg_base64(image_bytes)
         prompt = (
@@ -202,7 +204,7 @@ class VisionDetector:
             for model_name in candidate_models:
                 url = (
                     f"https://generativelanguage.googleapis.com/v1beta/models/"
-                    f"{model_name}:generateContent?key={self.settings.GEMINI_API_KEY}"
+                    f"{model_name}:generateContent?key={api_key}"
                 )
                 try:
                     resp = await client.post(url, json=payload)

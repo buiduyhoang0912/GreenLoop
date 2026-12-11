@@ -129,6 +129,54 @@ export function AIScanPage() {
     setMessage("");
   };
 
+  const compressImageForUpload = async (file: File): Promise<File> => {
+    if (file.size <= 1.2 * 1024 * 1024) return file;
+    return new Promise((resolve) => {
+      const img = new Image();
+      const objUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objUrl);
+        const maxDim = 1280;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width > height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(file);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              resolve(file);
+              return;
+            }
+            const baseName = file.name.replace(/\.[^.]+$/, "") || "scan";
+            resolve(new File([blob], `${baseName}.jpg`, { type: "image/jpeg" }));
+          },
+          "image/jpeg",
+          0.85
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        resolve(file);
+      };
+      img.src = objUrl;
+    });
+  };
+
   const handleScan = async () => {
     if (!user) {
       setError("Vui lòng đăng nhập để sử dụng AI Scan và lưu lịch sử.");
@@ -142,8 +190,9 @@ export function AIScanPage() {
     setError("");
     setMessage("");
     try {
+      const uploadFile = await compressImageForUpload(selectedFile);
       const form = new FormData();
-      form.append("image", selectedFile);
+      form.append("image", uploadFile);
       const scan = await apiRequest<AIScan>("/ai/scans", { method: "POST", body: form }, true);
       setCurrentScan(scan);
       setHistory((prev) => [scan, ...prev]);

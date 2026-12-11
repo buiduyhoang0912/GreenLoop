@@ -1,5 +1,7 @@
+import base64
 from io import BytesIO
 import json
+import os
 import time
 from typing import Any, Optional
 from urllib.parse import urljoin
@@ -131,6 +133,117 @@ def _fallback_vision_predict(image_bytes: bytes, filename: str) -> dict[str, Any
     }
 
 
+async def _direct_gemini_analyze(
+    image_bytes: bytes,
+    rules_by_code: dict[str, dict[str, Any]],
+) -> Optional[dict[str, Any]]:
+    """Direct in-process Gemini Vision fallback for serverless/Vercel when internal service hop is blocked or unavailable."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+
+    with Image.open(BytesIO(image_bytes)) as img:
+        rgb = img.convert("RGB")
+        rgb.thumbnail((1280, 1280))
+        buf = BytesIO()
+        rgb.save(buf, format="JPEG", quality=86)
+        b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+
+    valid_codes = ", ".join(rules_by_code.keys()) or "PET, HDPE, PP, PAPER_CARTON, METAL, GLASS, ORGANIC, HAZARDOUS_BATTERY, MIXED_UNKNOWN"
+    prompt = (
+        "Quan sát kỹ toàn bộ bức ảnh và liệt kê đầy đủ các vật thể / sản phẩm rác thải có trong ảnh (tối đa 8 vật thể) bằng tiếng Việt.\n"
+        "Áp dụng chuẩn phân loại rác Việt Nam (Điều 75 Luật BVMT 2020 & Công văn 9368/BTNMT).\n"
+        f"Mỗi vật thể gán label thuộc ĐÚNG MỘT mã sau: {valid_codes}.\n"
+        "Với mỗi vật thể cung cấp sát thực tế với đúng vật đó (không rập khuôn mẫu chung): "
+        "product_name, product_definition, label, confidence (0..1), condition_assessment {quality_label, cleanliness, biodegradability, hazard_level, reusable, notes}, "
+        "legal_group ('Nhóm 1: Chất thải có khả năng tái sử dụng, tái chế' | 'Nhóm 2: Chất thải thực phẩm' | 'Nhóm 3: Chất thải rắn sinh hoạt khác'), "
+        "sub_group_code, sub_group_name, summary, sorting_steps (list 2-4 bước cụ thể cho đúng sản phẩm đó), "
+        "safety_warnings (list cảnh báo sát với sản phẩm đó, rỗng nếu an toàn), preparation_tips (list 1-3 mẹo đóng gói/bảo quản), collection_advice.\n"
+        'Trả về DUY NHẤT JSON: {"detections": [{"label": "...", "confidence": 0.95, "product_name": "...", "product_definition": "...", "condition_assessment": {...}, "guidance": {...}}]}'
+    )
+    payload = {
+        "contents": [
+            {
+                "parts": [
+                    {"text": prompt},
+                    {"inline_data": {"mime_type": "image/jpeg", "data": b64}},
+                ]
+            }
+        ],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1},
+    }
+    models = [
+        os.environ.get("GEMINI_MODEL", "").strip() or "gemini-2.5-flash",
+        "gemini-2.0-flash",
+        "gemini-flash-latest",
+        "gemini-3.5-flash-lite",
+        "gemini-flash-lite-latest",
+    ]
+    seen: list[str] = []
+    for m in models:
+        if m and m not in seen:
+            seen.append(m)
+
+    async with httpx.AsyncClient(timeout=18.0) as client:
+        for model_name in seen:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+            try:
+                resp = await client.post(url, json=payload)
+                if resp.status_code == 200:
+                    text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                    parsed = json.loads(text)
+                    raw_dets = parsed.get("detections") or []
+                    if raw_dets:
+                        detections = []
+                        for item in raw_dets:
+                            code = str(item.get("label", "MIXED_UNKNOWN")).strip().upper()
+                            conf = max(0.0, min(1.0, float(item.get("confidence", 0.85))))
+                            rule = rules_by_code.get(code, {})
+                            g = item.get("guidance") if isinstance(item.get("guidance"), dict) else {}
+                            cond = item.get("condition_assessment") if isinstance(item.get("condition_assessment"), dict) else {}
+                            guidance = {
+                                "product_name": g.get("product_name") or item.get("product_name") or rule.get("material_name", code),
+                                "product_definition": g.get("product_definition") or item.get("product_definition") or "",
+                                "legal_group": g.get("legal_group") or "Nhóm phân loại theo Luật BVMT 2020",
+                                "sub_group_code": g.get("sub_group_code") or code,
+                                "sub_group_name": g.get("sub_group_name") or rule.get("material_name", code),
+                                "biodegradability": cond.get("biodegradability") or "Chưa xác định",
+                                "hazard_level": cond.get("hazard_level") or "Thấp trong điều kiện bình thường",
+                                "condition_assessment": {
+                                    "quality_label": cond.get("quality_label") or "Đã qua sử dụng",
+                                    "cleanliness": cond.get("cleanliness") or "Sạch, khô ráo",
+                                    "biodegradability": cond.get("biodegradability") or "Chưa xác định",
+                                    "hazard_level": cond.get("hazard_level") or "Thấp trong điều kiện bình thường",
+                                    "reusable": bool(cond.get("reusable", False)),
+                                    "notes": cond.get("notes") or "",
+                                },
+                                "material_name": rule.get("material_name", code),
+                                "classification": rule.get("recyclable_status", "CHECK_LOCAL"),
+                                "summary": g.get("summary") or f"Phân loại vào nhóm {rule.get('material_name', code)}.",
+                                "sorting_steps": g.get("sorting_steps") or rule.get("sorting_steps") or [],
+                                "safety_warnings": g.get("safety_warnings") or rule.get("safety_warnings") or [],
+                                "preparation_tips": g.get("preparation_tips") or [],
+                                "collection_advice": g.get("collection_advice") or rule.get("disposal_method") or "Giao tại điểm thu gom phù hợp.",
+                            }
+                            detections.append({
+                                "label": code,
+                                "confidence": conf,
+                                "product_name": guidance["product_name"],
+                                "product_definition": guidance["product_definition"],
+                                "condition_assessment": guidance["condition_assessment"],
+                                "guidance": guidance,
+                            })
+                        return {
+                            "model_version": f"gemini-{model_name}",
+                            "detections": detections,
+                            "llm_guidance": detections[0]["guidance"],
+                        }
+            except Exception as exc:
+                logger.warning("Direct Gemini model %s failed: %s", model_name, exc)
+                continue
+    return None
+
+
 async def _call_ai_service(
     image_bytes: bytes,
     filename: str,
@@ -138,16 +251,25 @@ async def _call_ai_service(
 ) -> dict[str, Any]:
     settings = get_settings()
     ai_base_url = get_ai_service_url().rstrip("/") + "/"
+    headers: dict[str, str] = {}
+    bypass_secret = os.environ.get("VERCEL_AUTOMATION_BYPASS_SECRET", "").strip()
+    if bypass_secret:
+        headers["x-vercel-protection-bypass"] = bypass_secret
+
     try:
         async with httpx.AsyncClient(timeout=settings.AI_SERVICE_TIMEOUT_SECONDS) as client:
             files = {"image": (filename, image_bytes, "application/octet-stream")}
             data = {"rules_json": json.dumps(rules_by_code, ensure_ascii=False)}
-            resp = await client.post(urljoin(ai_base_url, "v1/analyze"), files=files, data=data)
+            resp = await client.post(urljoin(ai_base_url, "v1/analyze"), files=files, data=data, headers=headers)
             if resp.status_code == 200:
                 return resp.json()
-            logger.warning("AI Service returned HTTP %s, using verified fallback", resp.status_code)
+            logger.warning("AI Service returned HTTP %s, trying direct Gemini / fallback", resp.status_code)
     except Exception as exc:
-        logger.info("AI Service unreachable (%s), using verified fallback analyzer", exc)
+        logger.info("AI Service unreachable (%s), trying direct Gemini / fallback", exc)
+
+    direct = await _direct_gemini_analyze(image_bytes, rules_by_code)
+    if direct:
+        return direct
 
     return _fallback_vision_predict(image_bytes, filename)
 
